@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>月度统计 - 算法厂商对比看板</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <h1>月度统计</h1>
+    <div class="filters" role="region" aria-label="筛选器">
+      <label>
+        时间
+        <input id="monthPicker" type="month" />
+      </label>
+      <label>
+        地市
+        <select id="citySelect" multiple size="4" aria-label="选择地市"></select>
+      </label>
+      <label>
+        厂商
+        <select id="vendorSelect" multiple size="3" aria-label="选择算法厂商"></select>
+      </label>
+      <label>
+        事件类型
+        <select id="eventSelect" multiple size="3" aria-label="选择事件类型"></select>
+      </label>
+      <div class="filter-actions">
+        <button id="applyBtn">应用</button>
+        <button id="resetBtn" class="ghost">重置</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis" aria-label="关键指标">
+      <div class="kpi-card">
+        <div class="kpi-title">总样本数</div>
+        <div class="kpi-value" id="kpiTotal">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">平均正确率</div>
+        <div class="kpi-value" id="kpiAvgAcc">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">最低正确率</div>
+        <div class="kpi-value" id="kpiMinAcc">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">最高正确率</div>
+        <div class="kpi-value" id="kpiMaxAcc">-</div>
+      </div>
+    </section>
+
+    <section class="table-wrap" aria-label="算法厂商对比">
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>算法类型</th>
+            <th>海康</th>
+            <th>大华</th>
+            <th>电信</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+      <div class="legend">
+        <span class="dot good"></span> ≥ 98%
+        <span class="dot ok"></span> 95% - 98%
+        <span class="dot warn"></span> < 95%
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">可按地市/厂商/事件筛选，并导出当前视图</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
